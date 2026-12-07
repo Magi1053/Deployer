@@ -6,6 +6,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.simibubi.create.content.logistics.packager.PackagerBlockEntity;
 import com.simibubi.create.content.logistics.packager.PackagerItemHandler;
+import com.simibubi.create.content.logistics.packager.repackager.RepackagerBlockEntity;
 import net.liukrast.deployer.lib.logistics.packager.AbstractPackagerBlockEntity;
 import net.liukrast.deployer.lib.logistics.packager.GenericPackageItem;
 import net.liukrast.deployer.lib.logistics.packager.PackageCanBeHandled;
@@ -31,7 +32,7 @@ public class PackagerItemHandlerMixin {
             if(!(box.getItem() instanceof GenericPackageItem generic)) return true;
             var type = aPBE.getStockType();
             if(generic.getType() != type) return true;
-        } else if(box.getItem() instanceof GenericPackageItem) return true;
+        } else if(!(blockEntity instanceof RepackagerBlockEntity) && box.getItem() instanceof GenericPackageItem) return true;
 
         return original.call(instance, box, simulate);
     }
